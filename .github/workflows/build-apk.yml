@@ -16,11 +16,11 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Install Dependencies & Build Web App
         run: |
-          npm install
+          npm install --legacy-peer-deps
           npm run build
 
       - name: Setup Java 17
@@ -31,17 +31,8 @@ jobs:
 
       - name: Setup Capacitor Android Project
         run: |
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-          cat << 'EOF' > capacitor.config.json
-          {
-            "appId": "com.cbse.supporthub",
-            "appName": "CBSE 11th Class Support Hub",
-            "webDir": "dist",
-            "android": {
-              "allowMixedContent": true
-            }
-          }
-          EOF
+          npm install --legacy-peer-deps @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          node -e 'require("fs").writeFileSync("capacitor.config.json", JSON.stringify({appId:"com.cbse.supporthub",appName:"CBSE 11th Class Support Hub",webDir:"dist",android:{allowMixedContent:true}}, null, 2))'
           npx cap add android
           npx cap sync android
 
