@@ -1,0 +1,6 @@
+{
+  "name": "CBSE 11th Class Support Hub",
+  "description": "Official Class 11 Support Materials PDF Library for History, Political Science, Physical Education, Hindi, and Sanskrit.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
